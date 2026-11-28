@@ -6,7 +6,11 @@ import crypto from "crypto";
 
 import User from "../users/user.model";
 import { sendEmail } from "../../shared/services/email.services";
-import { forgotPasswordSchema, resetPasswordSchema } from "./auth.validation";
+import env from "../../config/env";
+import {
+  forgotPasswordSchema,
+  resetPasswordSchema,
+} from "./auth.validation";
 
 const googleClient = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
 
@@ -111,7 +115,9 @@ export const loginUser = async (req: Request, res: Response): Promise<void> => {
     }
 
     //Generate JWT Token
-    const secret = process.env.JWT_SECRET;
+    const secret = env.JWT_SECRET;
+
+    // console.log("LOGIN JWT SECRET EXISTS:", Boolean(env.JWT_SECRET));
 
     if (!secret) {
       throw new Error("JWT_SECRET is missing");
